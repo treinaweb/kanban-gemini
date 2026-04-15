@@ -52,6 +52,10 @@ function ColumnContainer({
     transform: CSS.Translate.toString(transform),
   };
 
+  const isProtectedColumn = ["backlog", "fazendo"].includes(
+    column.title.toLowerCase()
+  );
+
   if (isDragging) {
     return (
       <div
@@ -73,15 +77,21 @@ function ColumnContainer({
         {...attributes}
         {...listeners}
         onClick={() => {
-          setEditMode(true);
+          if (!isProtectedColumn) setEditMode(true);
         }}
-        className="text-md h-[60px] cursor-grab p-4 font-bold flex items-center justify-between"
+        className={`text-md h-[60px] p-4 font-bold flex items-center justify-between ${
+          !isProtectedColumn ? "cursor-grab" : ""
+        }`}
       >
         <div className="flex gap-2 items-center">
           <div className="flex justify-center items-center bg-mid-dark text-silver px-2 py-0.5 text-xs font-semibold rounded-full min-w-[24px]">
             {tasks.length}
           </div>
-          {!editMode && <span className="text-white text-lg tracking-tight font-bold">{column.title}</span>}
+          {!editMode && (
+            <span className="text-white text-lg tracking-tight font-bold">
+              {column.title}
+            </span>
+          )}
           {editMode && (
             <input
               className="bg-mid-dark text-white border-none rounded-md outline-none px-2 py-1 w-full ring-1 ring-silver focus:ring-spotify-green"
@@ -98,14 +108,16 @@ function ColumnContainer({
             />
           )}
         </div>
-        <button
-          onClick={() => {
-            deleteColumn(column.id);
-          }}
-          className="text-silver hover:text-white transition-colors p-2 rounded-full hover:bg-mid-dark"
-        >
-          <Trash2 size={18} />
-        </button>
+        {!isProtectedColumn && (
+          <button
+            onClick={() => {
+              deleteColumn(column.id);
+            }}
+            className="text-silver hover:text-white transition-colors p-2 rounded-full hover:bg-mid-dark"
+          >
+            <Trash2 size={18} />
+          </button>
+        )}
       </div>
 
       {/* Column task container */}

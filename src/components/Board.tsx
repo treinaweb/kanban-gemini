@@ -203,6 +203,14 @@ function Board() {
   }
 
   async function deleteColumn(id: Id) {
+    const columnToDelete = columns.find((col) => col.id === id);
+    if (
+      columnToDelete &&
+      ["backlog", "fazendo"].includes(columnToDelete.title.toLowerCase())
+    ) {
+      return;
+    }
+
     // Optimistic update
     const filteredColumns = columns.filter((col) => col.id !== id);
     setColumns(filteredColumns);
