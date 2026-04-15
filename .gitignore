@@ -40,7 +40,6 @@ dist-ssr
 .cortex/
 .crush/
 .factory/
-.gemini/
 .goose/
 .iflow/
 .junie/
