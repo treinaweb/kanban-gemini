@@ -65,3 +65,5 @@ skills/
 # Build
 dist
 .vite/
+
+gha-creds-*.json
