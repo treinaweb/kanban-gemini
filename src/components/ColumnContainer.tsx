@@ -52,7 +52,7 @@ function ColumnContainer({
     transform: CSS.Translate.toString(transform),
   };
 
-  const isProtectedColumn = ["backlog", "fazendo"].includes(
+  const isProtectedColumn = ["backlog", "fazendo", "feito"].includes(
     column.title.toLowerCase()
   );
 
