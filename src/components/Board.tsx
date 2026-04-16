@@ -206,7 +206,7 @@ function Board() {
     const columnToDelete = columns.find((col) => col.id === id);
     if (
       columnToDelete &&
-      ["backlog", "fazendo"].includes(columnToDelete.title.toLowerCase())
+      ["backlog", "fazendo", "feito"].includes(columnToDelete.title.toLowerCase())
     ) {
       return;
     }
